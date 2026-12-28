@@ -129,6 +129,8 @@ h3 { font-size: 1.4rem; line-height: 1.3; }
 }
 .photo svg { width: 48px; height: 48px; stroke: var(--accent); opacity: .45; }
 .photo--full { width: 100%; height: 100%; }
+/* <img> transparente sobre cada foto de fondo: habilita Guardar/Copiar imagen (ver fotos.js) */
+.foto-real { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; border-radius: inherit; -webkit-touch-callout: default; }
 
 /* ---------- Secciones ---------- */
 .section { padding: 110px 0; }

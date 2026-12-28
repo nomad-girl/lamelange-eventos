@@ -201,6 +201,7 @@
   }
 
   /* Galería que se reproduce sola al pasar el mouse (solo desktop) */
+  function menuFoto(){ return !!(window.fotoMenuAbierto && window.fotoMenuAbierto()); }
   function setupHover(){
     if (reduceMotion || !els.grid) return;
     els.grid.querySelectorAll('.photo.has-gal').forEach(function(ph){
@@ -222,10 +223,11 @@
       ph.addEventListener('mouseenter', function(){
         if (timer) return;
         if (!pre){ fotos.forEach(function(f){ var im = new Image(); im.src = f; }); pre = true; }
-        timer = setInterval(function(){ show(idx + 1); }, 750);
+        timer = setInterval(function(){ if (!menuFoto()) show(idx + 1); }, 750);
       });
       ph.addEventListener('mouseleave', function(){
         clearInterval(timer); timer = null;
+        if (menuFoto()) return;   // están guardando esta foto: no la cambies
         if (idx !== 0) show(0);
         idx = 0;
       });
